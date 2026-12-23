@@ -1,0 +1,931 @@
+/* Interior pages share the home masthead and footer. Keep page rules scoped. */
+.interior header {
+  position: relative;
+  margin-bottom: 0;
+  background: var(--color-carbon);
+}
+.interior main :is(.schedule-date, .branch-name) {
+  display: block;
+  font: 700 clamp(1.625rem, 2.5vw, 2.25rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.interior main .member h2.schedule-date {
+  font-size: 2rem;
+}
+.interior main .step .field .block {
+  font-weight: 400;
+}
+.interior main .step .field {
+  font-weight: 500;
+}
+.interior main .filters .field {
+  width: 100%;
+  padding-inline: 0.5rem;
+}
+.interior main .filter-value {
+  display: none;
+}
+.interior main .step .light .field:has(.branch-name) {
+  display: flex;
+}
+.interior main .member {
+  overflow-wrap: anywhere;
+}
+.interior header [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.4375rem;
+}
+.interior main {
+  --ink: var(--color-carbon);
+  --paper: var(--color-off-white);
+  --acid: var(--color-electric-lime);
+  --rule: #565656;
+  --muted: #b8b8b8;
+  color: var(--paper);
+  background: var(--ink);
+  font: 400 1.1875rem/1.45 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.interior main .light {
+  background: var(--paper);
+  color: var(--ink);
+  --rule: #adada6;
+  --muted: #51514e;
+}
+.interior main .coal {
+  background: var(--color-graphite);
+}
+.interior main .wrap {
+  max-width: 90rem;
+  padding: 3.75rem 3rem;
+  margin: auto;
+}
+.interior main :is(h1, h2, h3, .big, .time) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.interior main h1 {
+  font-size: clamp(4.25rem, 7.5vw, 6.75rem);
+  text-transform: uppercase;
+}
+.interior main h2 {
+  font-size: clamp(2.75rem, 4vw, 4rem);
+}
+.interior main h3,
+.interior main .time {
+  font-size: 2.25rem;
+}
+.interior main .big {
+  font-size: 4.875rem;
+}
+.interior main p {
+  max-width: 55ch;
+  text-wrap: pretty;
+}
+.interior main .intro {
+  font-size: 1.375rem;
+  max-width: 44ch;
+}
+.interior main .muted,
+.interior main small {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.interior main .row,
+.interior main .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.interior main .actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.interior main .split {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  gap: 6vw;
+  align-items: start;
+}
+.interior main .equal {
+  grid-template-columns: 1fr 1fr;
+}
+.interior main .stack > * + * {
+  margin-top: 1.5rem;
+}
+.interior main .tight > * + * {
+  margin-top: 0.5rem;
+}
+.interior main .space {
+  margin-top: 2.75rem;
+}
+.interior main .line {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.375rem;
+}
+.interior main .end {
+  border-bottom: 1px solid var(--rule);
+}
+.interior main .link,
+.interior main .cta,
+.interior main .tab,
+.interior main .box {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.interior main .link {
+  text-decoration: underline;
+  text-underline-offset: 0.3125rem;
+  text-decoration-thickness: 1px;
+}
+.interior main .cta {
+  padding: 0.875rem 1.75rem;
+  min-height: 3.625rem;
+  background: var(--acid);
+  color: var(--color-carbon);
+  font-size: 1.3125rem;
+  border-radius: 3px;
+}
+.interior main .box,
+.interior main .field {
+  border: 1px solid currentColor;
+  padding: 0.75rem 1rem;
+  border-radius: 3px;
+  min-height: 3.375rem;
+}
+.interior main .field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.625rem;
+  background: transparent;
+  width: 100%;
+  font-weight: 500;
+}
+.interior main .picked {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+}
+.interior main .selected {
+  background: var(--ink);
+  color: var(--paper);
+}
+.interior main .inactive {
+  color: var(--muted);
+}
+.interior main .tab {
+  border-bottom: 3px solid transparent;
+  padding: 0.5rem 0;
+}
+.interior main .on {
+  border-color: currentColor;
+}
+.interior main .panel {
+  padding: 2.5rem;
+}
+.interior main .club {
+  padding: 1.5625rem 0;
+  font: 700 clamp(3rem, 5.4vw, 4.875rem)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.interior main .photo {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.interior main .week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.375rem;
+}
+.interior main .day {
+  padding: 0.625rem;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.0625rem;
+}
+.interior main .day b {
+  display: block;
+  font: 700 2.125rem/1.1 var(--font-display);
+}
+.interior main .filters,
+.interior main .plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.interior main .listing {
+  display: grid;
+  grid-template-columns: 12% 31% 21% 1fr auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 1.75rem 0;
+}
+.interior main .listing .time {
+  font-size: 3.25rem;
+}
+.interior main .listing small {
+  display: block;
+  margin-top: 0.375rem;
+}
+.interior main .plan {
+  padding: 1.625rem 0;
+}
+.interior main .price {
+  font: 700 5.5rem/1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.interior main .plan p {
+  min-height: 3em;
+}
+.interior main .step {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+}
+.interior main .step > div {
+  padding: 3.75rem clamp(2.25rem, 5vw, 5.25rem);
+}
+.interior main .step h1 {
+  font-size: clamp(3.75rem, 6vw, 5.875rem);
+}
+.interior main .step .light {
+  min-height: 39.375rem;
+}
+.interior main .rail {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.875rem 0;
+}
+.interior main .rail i {
+  background: #626262;
+  height: 4px;
+  flex: 1;
+}
+.interior main .rail .done {
+  background: var(--paper);
+}
+.interior main .note {
+  border-left: 4px solid;
+  padding: 4px 0 4px 1.125rem;
+}
+.interior main .slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
+}
+.interior main .member {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 6%;
+  padding-block: 4.25rem;
+}
+.interior main .member h1 {
+  font-size: 4.75rem;
+  text-transform: none;
+}
+.interior main .member nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+.interior main .detail {
+  font-size: clamp(4rem, 6vw, 6.125rem);
+}
+.interior main .narrow {
+  max-width: 51.25rem;
+}
+.interior main .dates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.interior main .dates .box {
+  padding: 0.625rem 4px;
+}
+.interior main .member .listing {
+  gap: 0.75rem;
+}
+.interior main .member .listing .link {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.interior main .tight > small,
+.interior main .tight > b,
+.interior main .stack > b,
+.interior main .stack > small {
+  display: block;
+}
+.interior main .stack > .link,
+.interior main .stack > .cta,
+.interior main .stack > .box {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+}
+.interior main .stack > .cta,
+.interior main .cta {
+  flex-shrink: 0;
+}
+.interior main .plan .row {
+  align-items: baseline;
+}
+.interior main .step .light > .cta + .link {
+  margin-top: 0.75rem;
+}
+.interior main .member .listing .time {
+  font-size: 2.5rem;
+}
+.interior main .member .listing {
+  grid-template-columns: 16% 1fr 18% 16%;
+}
+.interior main .member .listing > .link {
+  margin-top: -0.5rem;
+}
+.interior main .field .tight > * + * {
+  margin-top: 4px;
+}
+.interior main .plan .row > div {
+  max-width: 100%;
+}
+.interior main .plan .price {
+  white-space: nowrap;
+}
+.interior main .filters .field {
+  font-size: 1.0625rem;
+}
+.interior main .filters .field {
+  overflow-wrap: anywhere;
+}
+.interior main .filters .tight {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.interior main {
+  overflow-wrap: anywhere;
+  :is(input, select, button) {
+    font: inherit;
+    min-width: 0;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :is(button, a):focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+  .light :focus-visible {
+    outline-color: var(--ink);
+    box-shadow: none;
+  }
+  .light .cta {
+    border: 1px solid var(--ink);
+  }
+  button.cta {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .link,
+  .cta,
+  .box,
+  .field,
+  .tab {
+    max-width: 100%;
+    min-inline-size: var(--spacing-touch);
+  }
+  .link,
+  .cta,
+  .box,
+  .tab {
+    font-weight: 700;
+  }
+  .link {
+    transition: text-decoration-thickness var(--duration-underline) var(--ease-feedback);
+  }
+  .club {
+    width: 100%;
+    text-align: left;
+  }
+  .pair,
+  .row > *,
+  .split > *,
+  .step > *,
+  .filters > *,
+  .plans > *,
+  .listing > *,
+  .member > * {
+    min-width: 0;
+  }
+  .row > .link {
+    min-width: var(--spacing-touch);
+  }
+  .field {
+    text-align: left;
+  }
+  select.field {
+    display: block;
+  }
+  label.tight {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .day {
+    min-width: 0;
+    min-height: 3rem;
+  }
+  .selected {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  input.field[aria-invalid='true'] {
+    border: 3px solid currentColor;
+  }
+  .field-error {
+    display: block;
+    line-height: 1.35;
+  }
+  .schedule-date {
+    scroll-margin-top: 1rem;
+  }
+  .member > div {
+    align-self: start;
+  }
+  .member h2 {
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+  }
+  .time {
+    white-space: nowrap;
+  }
+  .step .light {
+    min-width: 0;
+  }
+  .week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .step h3 {
+    font-size: clamp(1.5rem, 2.45vw, 2.25rem);
+  }
+  .listing .time {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+  }
+  .step .slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cta {
+    text-align: center;
+  }
+}
+@media (hover: hover) {
+  .interior main .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .interior main :is(.day, .field, .box, .club, .tab):not(:disabled):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+@container (max-width:85rem) {
+  .interior main .plan .row {
+    flex-wrap: wrap;
+  }
+  .interior main .plan .price {
+    font-size: 3.5rem;
+  }
+  .interior main .member .listing {
+    grid-template-columns: 6rem 1fr;
+  }
+  .interior main .member .listing > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+}
+@container (max-width:62.5rem) {
+  .interior main .wrap {
+    padding: 2.5rem 1.75rem;
+  }
+  .interior main .step > div,
+  .interior main .panel {
+    padding: 1.875rem;
+  }
+  .interior main .listing {
+    grid-template-columns: 14% 1fr 22% 17%;
+  }
+  .interior main .listing .link {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .interior main .listing .time {
+    font-size: 2.375rem;
+  }
+  .interior main .filters,
+  .interior main .plans {
+    gap: 0.875rem;
+  }
+  .interior main .split {
+    gap: 4vw;
+  }
+  .interior main .member {
+    grid-template-columns: 22% 1fr;
+    gap: 5%;
+  }
+  .interior main .club {
+    font-size: 2.75rem;
+  }
+  .interior main .actions {
+    gap: 1rem;
+  }
+  .interior main .step h1 {
+    font-size: 3.375rem;
+  }
+  .interior main .cta {
+    padding-inline: 1.125rem;
+  }
+  .interior main .member .listing > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+  .interior main .member h1 {
+    font-size: 3.5rem;
+  }
+  .interior main .member .listing {
+    grid-template-columns: 6rem 1fr;
+  }
+  .interior main .plan .row {
+    display: block;
+  }
+  .interior main .price {
+    font-size: 3.75rem;
+  }
+  .interior main .plan h2 {
+    font-size: 2.375rem;
+    margin-bottom: 1.125rem;
+  }
+  .interior main .plan p {
+    min-height: 6em;
+  }
+  .interior main .vertical > .muted {
+    min-width: 14ch;
+  }
+  .interior main .member {
+    font-size: 1.0625rem;
+  }
+  .interior main .step .field {
+    gap: 0.375rem;
+  }
+}
+@container (max-width:45.625rem) {
+  .interior main {
+    font-size: 1rem;
+  }
+  .interior main .wrap,
+  .interior main .step > div {
+    padding: 2.125rem 1.25rem;
+  }
+  .interior main h1,
+  .interior main .step h1,
+  .interior main .member h1,
+  .interior main .detail {
+    font-size: 3.25rem;
+    text-transform: none;
+  }
+  .interior main h2 {
+    font-size: 2.5rem;
+  }
+  .interior main h3 {
+    font-size: 1.75rem;
+  }
+  .interior main .intro {
+    font-size: 1.125rem;
+  }
+  .interior main .muted,
+  .interior main small {
+    font-size: 1rem;
+  }
+  .interior main .big {
+    font-size: 3.375rem;
+  }
+  .interior main .split,
+  .interior main .plans,
+  .interior main .member,
+  .interior main .step,
+  .interior main .vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  .interior main .step {
+    gap: 0;
+  }
+  .interior main .step .light {
+    min-height: 0;
+  }
+  .interior main .stack > * + * {
+    margin-top: 1.125rem;
+  }
+  .interior main .space,
+  .interior main .call {
+    margin-top: 1.75rem;
+  }
+  .interior main .row {
+    gap: 0.75rem;
+  }
+  .interior main .vertical {
+    gap: 1.25rem;
+  }
+  .interior main .line {
+    padding-block: 1.0625rem;
+  }
+  .interior main .actions {
+    gap: 0.625rem 1.25rem;
+  }
+  .interior main .cta {
+    width: 100%;
+    font-size: 1.25rem;
+    min-height: 3.5rem;
+  }
+  .interior main .panel {
+    padding: 1.375rem 1.25rem;
+  }
+  .interior main .club {
+    font-size: 2.25rem;
+    padding-block: 0.9375rem;
+    text-transform: none;
+  }
+  .interior main .week {
+    gap: 2px;
+  }
+  .interior main .day {
+    padding: 0.5rem 0;
+  }
+  .interior main .day b {
+    font-size: 1.625rem;
+  }
+  .interior main .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .interior main .filters > :first-child {
+    grid-column: 1/-1;
+  }
+  .interior main .field,
+  .interior main .box {
+    padding: 0.75rem;
+    min-height: 3rem;
+  }
+  .interior main .listing {
+    grid-template-columns: 4.75rem 1fr;
+    align-items: start;
+    gap: 0.5rem 0.75rem;
+    padding-block: 1.375rem;
+  }
+  .interior main .listing > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+  .interior main .listing small {
+    margin-top: 3px;
+  }
+  .interior main .listing > :nth-child(3) small {
+    display: inline;
+    margin-left: 0.625rem;
+  }
+  .interior main .listing .link {
+    min-height: 2.75rem;
+  }
+  .interior main .price {
+    font-size: 3.625rem;
+  }
+  .interior main .plans {
+    gap: 0;
+  }
+  .interior main .rail {
+    margin: 1.125rem 0;
+  }
+  .interior main .member nav {
+    flex-direction: row;
+    gap: 1.375rem;
+  }
+  .interior main .member aside {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .interior main .member aside .stack > * + * {
+    margin-top: 0.375rem;
+  }
+  .interior main .box {
+    font-size: 1rem;
+  }
+  .interior main .member h1 {
+    font-size: 3rem;
+  }
+  .interior main .step .actions .link {
+    margin: auto;
+  }
+  .interior main .plans .plan .row {
+    flex-wrap: wrap;
+  }
+  .interior main .cta {
+    text-align: center;
+  }
+  .interior main .member .listing {
+    gap: 0.5rem;
+  }
+  .interior main .stack > .cta {
+    width: 100%;
+  }
+  .interior main .plan .row {
+    display: flex;
+    align-items: baseline;
+  }
+  .interior main .plan p {
+    min-height: 0;
+  }
+  .interior main .plan h2 {
+    margin: 0;
+  }
+  .interior main .member {
+    font-size: 1rem;
+    padding-block: 0;
+  }
+  .interior main .member nav .tab {
+    font-size: 1.0625rem;
+  }
+  .interior main .filters .field {
+    font-size: 1rem;
+  }
+  .interior main .step .light > .link {
+    margin-inline: auto;
+  }
+  .interior main .dates .box {
+    font-size: 1rem;
+  }
+  .interior main .step .field h3 {
+    font-size: 1.5625rem;
+  }
+  .interior main .step .field {
+    font-size: 1rem;
+  }
+  .interior main .filters .field {
+    padding: 0.625rem;
+    gap: 0.3125rem;
+  }
+  .interior main .step .light .field .tight {
+    max-width: 66%;
+  }
+  .interior main .member .listing > :nth-child(3) small {
+    margin-left: 0.625rem;
+  }
+  .interior main .member .listing .link {
+    margin-top: 0;
+  }
+  .interior main .filters:has(option:checked:is([value='foundations'], [value='express'])) {
+    grid-template-columns: 1fr;
+  }
+  .interior main .listing .time {
+    font-size: 2rem;
+  }
+  .interior main .member nav {
+    flex-wrap: wrap;
+  }
+  .interior main .step .field {
+    flex-wrap: wrap;
+  }
+  .interior main .member .listing {
+    grid-template-columns: 4.75rem 1fr;
+  }
+  .interior main .listing .link {
+    margin-top: 0;
+  }
+  .interior main .photo {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .interior main picture {
+    display: block;
+    margin-inline: -1.25rem;
+  }
+  .interior main .day {
+    font-size: 0.9375rem;
+  }
+  .interior main .step .field .tight {
+    max-width: 100%;
+  }
+  .interior main .member .listing .time {
+    font-size: 2rem;
+  }
+}
+@container (max-width:24rem) {
+  .interior main .week {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.8rem), 1fr));
+  }
+  .interior main .filters {
+    grid-template-columns: 1fr;
+  }
+  .interior main .row {
+    flex-wrap: wrap;
+  }
+  .interior main .club {
+    font-size: 1.8rem;
+  }
+  .interior main .listing,
+  .interior main .member .listing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .interior main :is(h1, .step h1, .member h1, .detail) {
+    font-size: 2.45rem;
+  }
+  .interior main h2 {
+    font-size: 2rem;
+  }
+  .interior main .panel {
+    padding: 1rem;
+  }
+  .interior main .wrap,
+  .interior main .step > div {
+    padding-inline: 1rem;
+  }
+  .interior main picture {
+    margin-inline: -1rem;
+  }
+}
+@container (max-width:19rem) {
+  /* Native selects cannot wrap. Keep the hit area and keyboard behaviour,
+     and display the full selected label in the same grid cell. */
+  .interior main .filters select:has(+ .filter-value),
+  .interior main .filter-value {
+    grid-area: 2 / 1;
+    margin: 0;
+  }
+  .interior main .filters select:has(+ .filter-value) {
+    opacity: 0;
+    height: 100%;
+  }
+  .interior main .filter-value {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid;
+    border-radius: 3px;
+    padding: 0.5rem 0.25rem;
+    font-weight: 500;
+    pointer-events: none;
+  }
+  .interior main .filter-value::after {
+    content: "";
+    flex: none;
+    width: 0.4em;
+    height: 0.4em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .interior main select:focus-visible + .filter-value {
+    outline: var(--focus-width) solid currentColor;
+    outline-offset: var(--focus-offset);
+  }
+  .interior main .plan .price {
+    font-size: 2.25rem;
+  }
+  .interior main .slots,
+  .interior main .step .slots,
+  .interior main .dates {
+    grid-template-columns: 1fr;
+  }
+  .interior main .big {
+    font-size: 2rem;
+  }
+  .interior main .step .field,
+  .interior main .cta {
+    padding: 0.4rem;
+  }
+  .interior main .time {
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .interior main [aria-pressed='true'],
+  .interior main [aria-current] {
+    border: 3px double Highlight;
+  }
+  .interior main :disabled {
+    color: GrayText;
+  }
+}

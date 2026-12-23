@@ -1,0 +1,81 @@
+@layer components {
+  /* Only the inset edge animates. The keyboard focus ring stays independent. */
+  .action-primary {
+    position: relative;
+  }
+
+  .action-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: box-shadow var(--duration-press) var(--ease-feedback);
+  }
+
+  .action-primary:is(:active, [data-touch-pressed])::after {
+    box-shadow: inset 0 0 0 3px var(--color-carbon);
+  }
+
+  @media (hover: hover) {
+    .nav-link, .action-primary {
+      text-decoration-line: underline;
+      text-decoration-color: transparent;
+      transition: text-decoration-color var(--duration-feedback) var(--ease-feedback);
+    }
+
+    nav .nav-link {
+      text-decoration-thickness: 2px;
+    }
+
+    .action-primary {
+      transition-duration: var(--duration-underline);
+    }
+
+    .nav-link:hover, .action-primary:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .nav-link:focus-visible {
+      transition: none;
+      text-decoration-color: currentColor;
+    }
+
+    /* Match the resting DM Sans stroke with a length CSS can interpolate. */
+    .action-secondary {
+      --resting-stroke: calc(0.08em - 0.05px);
+      text-decoration-thickness: var(--resting-stroke);
+      transition: text-decoration-thickness var(--duration-underline) var(--ease-feedback);
+    }
+
+    .action-secondary:hover {
+      text-decoration-thickness: max(2px, var(--resting-stroke) + 1px);
+    }
+  }
+
+  .menu-toggle span span {
+    transition-property: translate, rotate;
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-feedback);
+  }
+
+  .menu-toggle[aria-expanded="true"] span span {
+    transition-duration: var(--duration-icon-open);
+  }
+
+  /* Keep the opaque panel stationary. Tab settles the whole list immediately. */
+  .menu-toggle[aria-expanded="true"] + nav ul {
+    animation: menu-reveal var(--duration-menu) var(--ease-feedback);
+  }
+
+  .menu-toggle[aria-expanded="true"] + nav:focus-within ul {
+    animation-duration: 0s;
+  }
+
+  @keyframes menu-reveal {
+    from {
+      transform: translateY(-3px);
+      opacity: 0.85;
+    }
+  }
+}

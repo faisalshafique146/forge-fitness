@@ -1,0 +1,56 @@
+# Build products and tools
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.vercel/
+*.tsbuildinfo
+logs/
+*.log
+
+# Private configuration
+.env
+.env.*
+*.local
+.npmrc
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local design context, workshop files and recovery copies
+/.agents/
+/.codex/
+/.impeccable/
+/AGENTS.md
+/DESIGN.md
+/PRODUCT.md
+/FORGE-BRIEF.md
+/IMPLEMENTATION-PLAN.md
+/tmp/
+/.tmp/
+/experiments/
+/screenshots/
+/browser-profiles/
+/playwright-report/
+/test-results/
+*.zip
+*.bak
+
+# Unused Vite template artwork
+/src/assets/hero.png
+/src/assets/react.svg
+/src/assets/vite.svg

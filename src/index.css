@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-900-italic.css";
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-500.css";
+@import "@fontsource/dm-sans/latin-600.css";
+@import "@fontsource/dm-sans/latin-700.css";
+@import "./styles/tokens.css";
+@import "./styles/interactions.css";
+
+/* Short landscape screens can use E even with a compact navigation row. */
+@custom-variant cinematic {
+  @media (width >= 56rem) and (aspect-ratio > 9/10) {
+    @slot;
+  }
+
+  @media (width < 56rem) and (aspect-ratio >= 4/3) {
+    @container (width >= 34rem) {
+      @slot;
+    }
+  }
+}
+
+/* Root text enlargement changes rem in container queries, unlike media queries. */
+@custom-variant expanded {
+  @media (width >= 56rem) {
+    @container (width >= 56rem) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  /* Tailwind Preflight supplies border-box sizing and responsive images. */
+  body {
+    @apply bg-surface-base text-text-primary font-body text-body;
+    font-synthesis: none;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-bold;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus-light);
+    outline-offset: var(--focus-offset);
+    box-shadow: 0 0 0 var(--focus-offset) var(--color-focus-dark);
+  }
+
+  ::selection {
+    color: var(--color-on-action);
+    background: var(--color-action-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

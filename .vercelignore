@@ -1,0 +1,16 @@
+.agents/
+.codex/
+.impeccable/
+.git/
+.env*
+*.local
+*.zip
+*.log
+node_modules/
+dist/
+docs/
+AGENTS.md
+DESIGN.md
+PRODUCT.md
+IMPLEMENTATION-PLAN.md
+FORGE-BRIEF.md

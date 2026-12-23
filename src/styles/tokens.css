@@ -1,0 +1,89 @@
+@theme static {
+  --color-carbon: #0A0A0A;
+  --color-graphite: #1C1C1C;
+  --color-off-white: #F5F5F0;
+  --color-electric-lime: #C1FF00;
+  --color-steel: #A3A3A3;
+
+  --color-surface-base: var(--color-carbon);
+  --color-surface-raised: var(--color-graphite);
+  --color-text-primary: var(--color-off-white);
+  --color-text-muted: var(--color-steel);
+  --color-action-primary: var(--color-electric-lime);
+  --color-on-action: var(--color-carbon);
+  --color-link-secondary: var(--color-off-white);
+  --color-rule: color-mix(in srgb, var(--color-off-white) 40%, transparent);
+  --color-rule-strong: var(--color-steel);
+  --color-focus-light: var(--color-off-white);
+  --color-focus-dark: var(--color-carbon);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --text-wordmark: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-wordmark--line-height: 1;
+  --text-wordmark--letter-spacing: -0.025em;
+  --text-display: clamp(2.75rem, 1.25rem + 9vw, 4rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.015em;
+  --text-display-lg: clamp(4.25rem, 1rem + 5.25vw, 7rem);
+  --text-display-lg--line-height: 0.94;
+  --text-display-lg--letter-spacing: var(--text-display--letter-spacing);
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --text-section--line-height: 1.06;
+  --text-section--letter-spacing: -0.01em;
+  --text-lead: clamp(1rem, 0.95rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.4;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.5;
+  --text-nav: var(--text-body);
+  --text-nav--line-height: 1.35;
+  --text-action: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --text-action--line-height: 1.25;
+
+  /* Tailwind multiplies this unit for spacing utilities (4px at a 16px root). */
+  --spacing: 0.25rem;
+  --spacing-touch: 2.75rem;
+  --spacing-control: 3.5rem;
+  --breakpoint-nav: 56rem;
+  --container-page: 105rem;
+  --container-copy: 32.5rem;
+  --container-mobile: 30rem;
+  --radius-control: 0.25rem;
+  --ease-feedback: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@theme inline {
+  --spacing-gutter: var(--page-gutter);
+}
+
+:root {
+  --page-gutter: 1rem;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --duration-feedback: 150ms;
+  --duration-underline: 120ms;
+  --duration-press: 100ms;
+  --duration-menu: 140ms;
+  --duration-icon-open: 135ms;
+
+  @media (prefers-reduced-motion: reduce) {
+    --duration-feedback: 0ms;
+    --duration-underline: 0ms;
+    --duration-press: 0ms;
+    --duration-menu: 0ms;
+    --duration-icon-open: 0ms;
+  }
+
+  @media (width >= 24.375rem) { --page-gutter: 1.25rem; }
+  @media (width >= 26.875rem) { --page-gutter: 1.5rem; }
+  @media (width >= 48rem) { --page-gutter: 2rem; }
+  @media (width >= 64rem) { --page-gutter: 2.5rem; }
+  @media (width >= 90rem) { --page-gutter: 3rem; }
+  @media (width >= 120rem) { --page-gutter: 4rem; }
+}

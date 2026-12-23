@@ -1,0 +1,281 @@
+/* Match the condensed headline during font swap. DM Sans 24ch is 16.416em.
+   Holding the copy measure in em keeps the booking action in place. */
+@font-face {
+  font-family: "Hero fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 70%;
+}
+
+.home-hero .hero-title {
+  font-family: "Barlow Condensed", "Hero fallback", "Arial Narrow", sans-serif;
+}
+
+.home-hero .hero-copy {
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+@reference "../../index.css";
+
+.home-hero {
+  /* Reserve room through the reassurance on short screens, within the two-face crop limits. */
+  --photo-height: clamp(66.67vw, min(45svh, 100svh - 336px), 95vw);
+  /* Add foreground only when height allows. The coach's hair starts 8% down. */
+  --image-height: calc(var(--photo-height) + clamp(0px, 10svh - 64px, 4vw));
+  --photo-top: calc(4rem - var(--image-height) * 0.078);
+  min-height: 100svh;
+  /* Start the headline just below the bar, in the last eighth of the image. */
+  padding-block: calc(var(--photo-top) + var(--image-height) * 0.875) 2rem;
+  background: var(--color-surface-base);
+}
+
+.hero-title {
+  letter-spacing: var(--text-display--letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+@media (width < 56rem), (aspect-ratio <= 9/10) {
+  /* E2 beneath the taller, expanded navigation row. */
+  @media (width >= 56rem) {
+    .home-hero {
+      --photo-top: max(0px, 6rem - var(--image-height) * 0.078);
+    }
+
+    .home-hero .hero-reflection {
+      display: none;
+    }
+
+    .hero-media img {
+      mask-image: linear-gradient(transparent, black 7%);
+    }
+  }
+
+  .hero-trial {
+    font-size: 1.25rem;
+  }
+
+  @media (width < 37.5rem) {
+    .hero-copy {
+      max-width: 16.416em;
+      font-size: 1.125rem;
+      line-height: calc(4 / 3);
+      text-wrap: pretty;
+    }
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 1.5rem + 9.5vw, 4rem);
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  @media (width >= 37.5rem) {
+    .hero-title {
+      font-size: clamp(4rem, 8vw + 1rem, 5.25rem);
+    }
+
+    .hero-content {
+      max-width: clamp(30rem, 72vw, 36rem);
+    }
+
+    .hero-copy {
+      max-width: clamp(29ch, 56vw, 27.5rem);
+      margin-top: clamp(1.25rem, 3.25vw, 1.75rem);
+    }
+
+    .hero-trial {
+      max-width: clamp(18rem, 24vw + 9rem, 21rem);
+    }
+  }
+}
+
+.hero-media {
+  top: var(--photo-top);
+  height: var(--image-height);
+}
+
+/* Continue only the window strip above the crop. Stop before the first hairline. */
+.hero-reflection {
+  position: absolute;
+  /* Overlap the fractional image edge by one pixel to avoid a hairline. */
+  inset: 1px 0 auto;
+  height: min(7%, var(--photo-top));
+  overflow: clip;
+  transform-origin: top;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(black, transparent);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.hero-reflection img {
+  height: var(--image-height);
+}
+
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--photo-top)) 0 0;
+  background:
+    linear-gradient(rgb(10 10 10 / 78%), rgb(10 10 10 / 68%) 3rem, transparent 5rem),
+    linear-gradient(transparent 76%, rgb(10 10 10 / 25%) 84%, rgb(10 10 10 / 60%) 93%, var(--color-carbon));
+}
+
+@variant cinematic {
+  .home-hero {
+    /* Lower the group on square displays and reserve action space on short ones. */
+    --action-reserve: min(32vw, 52rem);
+    --square-offset: clamp(0px, 40svh - 30vw, 10vw);
+    padding-top: max(11rem, min(36svh, 100svh - var(--action-reserve)) + var(--square-offset));
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-media {
+    --photo-top: max(0px, 6rem - 4.6vw);
+    inset: var(--photo-top) 0 0;
+    height: auto;
+    container-type: size;
+  }
+
+  .hero-reflection {
+    display: none;
+  }
+
+  .hero-media img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* Anchor the left edge of the source and crop the far rack, beyond the coach. */
+    width: min(83%, 174svh);
+    height: min(61.5vw, 100%);
+    object-position: left top;
+    mask-image: linear-gradient(to right, transparent, black 15%),
+      linear-gradient(transparent, black var(--photo-top));
+    mask-composite: intersect;
+  }
+
+  /* Fade into carbon only when the photo ends inside the hero. */
+  @container (height > 61.5vw) {
+    .hero-media img {
+      mask-image: linear-gradient(to right, transparent, black 15%),
+        linear-gradient(transparent, black var(--photo-top), black 86%, transparent);
+    }
+  }
+
+  .hero-media::after {
+    background:
+      linear-gradient(rgb(10 10 10 / 62%), rgb(10 10 10 / 58%) 4rem, transparent 7rem),
+      linear-gradient(90deg, var(--color-carbon), rgb(10 10 10 / 62%) 26%, transparent 36%),
+      radial-gradient(ellipse 38% 23% at 10% min(91%, 55vw), var(--color-carbon), rgb(10 10 10 / 70%) 55%, transparent);
+  }
+
+  .hero-title {
+    /* Fit "LIFT STARTS" on one line and allow the original text to reflow. */
+    max-width: 4.5em;
+    text-wrap: wrap;
+    margin-left: -0.025em;
+    font-size: clamp(3.5rem, 6.25vw, 10rem);
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+
+  .hero-copy {
+    margin-top: clamp(1.25rem, 1.8vw, 3rem);
+    max-width: 16.416em;
+    font-size: clamp(1.125rem, 1.6vw, 2.25rem);
+    line-height: 1.27;
+  }
+
+  .hero-trial {
+    max-width: 100%;
+    font-size: clamp(1.25rem, 1.8vw, 2.5rem);
+    padding: 0.6em 1em;
+  }
+
+  .hero-actions {
+    column-gap: 2vw;
+  }
+
+  .hero-actions p {
+    font-size: clamp(1rem, 1.32vw, 2rem);
+  }
+
+  .hero-actions a:not(.hero-trial) {
+    font-size: clamp(1rem, 1.5vw, 2rem);
+  }
+
+  @container (width < 56rem) {
+    .home-hero {
+      padding-top: calc(6rem + 37vw);
+    }
+
+    .hero-media::after {
+      background: linear-gradient(rgb(10 10 10 / 75%), transparent 9rem, transparent 32%, var(--color-carbon) 50%);
+    }
+  }
+
+  /* Compact E for landscape phones and short, wider screens. The container
+     minimum leaves room for text enlargement before switching to two columns. */
+  @media (width < 60rem) and (aspect-ratio >= 4/3),
+    (width <= 64rem) and (height <= 32rem) {
+    @container (width >= 34rem) {
+      .home-hero {
+        --clearance: 4rem;
+        padding-top: max(var(--clearance), 100svh - 24rem);
+
+        @media (width >= 56rem) {
+          --clearance: 5.5rem;
+        }
+      }
+
+      .hero-media {
+        --photo-top: calc(var(--clearance) - 3.5vw);
+      }
+
+      .hero-media img {
+        width: 70%;
+        height: min(49vw, 100%);
+        mask-image: linear-gradient(90deg, transparent, black 24%),
+          linear-gradient(transparent, black 10%, black 85%, transparent);
+      }
+
+      .hero-media::after {
+        background:
+          linear-gradient(90deg, var(--color-carbon) 24%, rgb(10 10 10 / 80%) 38%, transparent 52%),
+          linear-gradient(rgb(10 10 10 / 65%), transparent 6rem);
+      }
+
+      .hero-title {
+        font-size: clamp(2.25rem, min(7vw, 12svh), 3.75rem);
+      }
+
+      .hero-copy {
+        margin-top: clamp(0.625rem, 3svh, 1rem);
+        max-width: min(45vw, 28ch);
+        font-size: clamp(1rem, 2vw, 1.125rem);
+        line-height: 1.3;
+      }
+
+      .hero-actions {
+        margin-top: clamp(0.75rem, 4svh, 1.25rem);
+        row-gap: 0.5rem;
+      }
+    }
+
+    @container (34rem <= width < 50rem) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions p {
+        order: 0;
+      }
+    }
+  }
+}

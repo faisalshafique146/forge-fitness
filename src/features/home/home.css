@@ -1,0 +1,294 @@
+/* Leave space for the focus outline when rotation reveals a control. */
+#top :is(a, button):focus-visible {
+  scroll-margin-block: .375rem;
+}
+
+/* All sections use Home's inline-size container. Keep the desktop gutter
+   aligned with the masthead, then cap reading width on wide displays. */
+.home-inner {
+  --divider: color-mix(in srgb, currentColor 27%, transparent);
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: clamp(2.875rem, 5.3vw, 4.75rem) var(--page-gutter);
+  font-size: clamp(1rem, .86rem + .42vw, 1.25rem);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+
+  :is(h2, h3, strong) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: .98;
+  }
+
+  h2 { font-size: clamp(1.45rem, 12.3vw, 3.75rem); }
+  h2 + p { margin-top: 1rem; text-wrap: pretty; }
+  h3 { font-size: 2.125rem; }
+}
+
+.home-link {
+  display: inline-flex;
+  min-height: var(--spacing-touch);
+  align-items: center;
+  gap: .5rem;
+  font-size: clamp(1rem, .88rem + .35vw, 1.1875rem);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.club-directory {
+  max-width: 45rem;
+  padding-bottom: 2.25rem;
+
+  picture {
+    display: block;
+    margin: 1.375rem calc(-1 * var(--page-gutter));
+  }
+
+  img { width: 100%; }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem;
+    padding-block: 1.0625rem;
+    border-top: 1px solid var(--divider);
+  }
+
+  li p { margin-top: .375rem; font-size: var(--text-body); }
+  li p span { display: block; color: var(--color-text-muted); }
+}
+
+/* On short screens, pair the welcome with the full photo and keep club rows wide. */
+@media (height <= 30rem) {
+  @container (34rem <= width < 72rem) {
+    .club-directory {
+      display: grid;
+      grid-template-columns: 1fr 53%;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 60rem;
+
+      picture { margin: 0; }
+      > div:last-child { grid-column: 1 / -1; }
+    }
+  }
+}
+
+/* The directory and image need enough width for both people at full height. */
+@container (width >= 72rem) {
+  .club-directory {
+    display: grid;
+    grid-template-columns: 1fr 1.26fr;
+    column-gap: min(3.75vw, 3.5rem);
+    max-width: var(--container-page);
+    padding-right: 0;
+    padding-bottom: min(5.3vw, 4.75rem);
+
+    picture {
+      position: relative;
+      grid-area: 1 / 2 / 3;
+      margin: 0;
+    }
+
+    img {
+      position: absolute;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% center;
+    }
+
+    h2, h3 { text-transform: uppercase; }
+    h2 { font-size: min(6.1vw, 5.5rem); }
+    h2 + p { max-width: 41ch; margin: 1.25rem 0 2.3125rem; }
+    h3 { font-size: min(4.6vw, 4.125rem); }
+    li { padding-block: clamp(.75rem, 3vw - 1.3875rem, 1.3125rem); }
+    li p { margin-top: .625rem; font-size: 1.0625rem; }
+    li p span { display: inline; color: inherit; }
+    li p span::before { content: '/'; margin-inline: .875rem; color: var(--color-text-muted); }
+    ul + a { margin-top: .375rem; }
+  }
+}
+
+.sample-week, .home-plans {
+  ul { margin-block: 1.5625rem 1.1875rem; }
+  li { border-top: 1px solid var(--divider); }
+  li:last-child { border-bottom: 1px solid var(--divider); }
+}
+
+.sample-week {
+  --divider: color-mix(in srgb, var(--color-carbon) 33%, transparent);
+
+  .home-link:focus-visible { outline-color: var(--color-carbon); box-shadow: none; }
+
+  li {
+    display: grid;
+    grid-template-columns: min(26vw, 6.4375rem) 1fr;
+    gap: .3125rem .375rem;
+    padding-block: 1.25rem;
+  }
+
+  time {
+    display: grid;
+    gap: .5rem;
+    align-content: start;
+    grid-row: span 3;
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+
+  strong { font-size: clamp(2rem, 9.75vw, 2.375rem); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.5625rem; line-height: 1.08; margin-block: .375rem .625rem; }
+  .session-level span::before { content: ' · '; }
+}
+
+@container (width < 22rem) {
+  .sample-week li { display: block; }
+  .sample-week time { display: flex; align-items: center; flex-wrap: wrap; }
+  .sample-week strong { font-size: 2rem; }
+  .sample-week h3 { margin-top: .75rem; }
+}
+
+@container (width >= 46rem) {
+  .sample-week {
+    li {
+      grid-template-columns: 17% 1fr 19% 17%;
+      align-items: center;
+      padding-block: 1.625rem;
+    }
+
+    time { grid-row: auto; font-size: 1.0625rem; }
+    strong { font-size: clamp(2.65rem, 4.3vw, 3.875rem); }
+    h3 { font-size: clamp(1.875rem, 2.65vw, 2.375rem); margin: 0 0 .625rem; }
+    h3 + p, h2 + p { font-size: 1.0625rem; }
+    .session-level { font-weight: 700; }
+    .session-level span { display: block; font: 400 1.125rem/1.42 var(--font-body); margin-top: 1rem; }
+    .session-level span::before { content: none; }
+    li > p:last-child { text-align: right; font-size: 1.125rem; }
+  }
+}
+
+@container (width >= 76rem) {
+  .sample-week {
+    display: grid;
+    grid-template-columns: 26.4% 1fr;
+    column-gap: 3.6%;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+
+    h2 { font-size: 3.9375rem; text-transform: uppercase; }
+    ul { grid-area: 1 / 2 / 3; margin: 0; }
+    a { justify-self: start; margin-top: 1.25rem; }
+  }
+}
+
+.home-plans {
+  padding-bottom: 1.8125rem;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5625rem;
+    padding-block: 1.1875rem;
+  }
+
+  strong { font-size: 1.875rem; }
+  li p:last-child { width: 100%; }
+}
+
+@container (width >= 50rem) {
+  .home-plans {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2.875rem 2rem;
+    padding-bottom: 4.375rem;
+
+    h2, strong { font-size: min(5.3vw, 4.75rem); }
+    ul {
+      grid-area: 2 / 1 / 3 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: min(3vw, 2.75rem);
+      margin: 0;
+    }
+    li { display: block; padding: 1.4375rem 0 0; }
+    li:last-child { border-bottom: 0; }
+    h3 { font: 600 1.5rem/1.4 var(--font-body); letter-spacing: 0; }
+    li p { margin-top: 1rem; font-size: 1.1875rem; text-wrap: balance; }
+  }
+}
+
+.home-invite {
+  padding-block: 2.375rem 3.0625rem;
+  h2 { font-size: 2.5rem; }
+  p { text-wrap: balance; }
+  a { width: 100%; max-width: 28rem; margin-top: 1.5rem; text-align: center; font-size: 1.25rem; }
+}
+
+@container (width >= 50rem) {
+  .home-invite {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 4.875rem;
+    h2 { font-size: min(5.5vw, 4.9375rem); text-transform: uppercase; }
+    a { width: auto; flex: none; margin: 0; font-size: 1.5rem; padding-inline: 1.75rem; min-width: 16.25rem; min-height: 4rem; }
+  }
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  justify-content: space-between;
+  padding-block: 2.625rem 1.375rem;
+
+  .footer-mark {
+    width: fit-content;
+    font: italic 900 clamp(1.75rem, 13vw, 3.25rem)/1 var(--font-display);
+    letter-spacing: .01em;
+    transform: scaleX(1.5);
+    transform-origin: left;
+    margin-bottom: .75rem;
+  }
+
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; width: 100%; }
+  nav div { flex: 1 1 8rem; }
+  nav p { font-size: 1rem; margin-bottom: .625rem; }
+  a { display: inline-flex; align-items: center; min-height: var(--spacing-touch); font-size: var(--text-body); font-weight: 600; text-underline-offset: .25rem; }
+  .footer-end {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--divider);
+    font-size: .9375rem;
+  }
+}
+
+/* On narrow enlarged-text layouts allow full lines for the booking label. */
+@container (width < 18rem) {
+  .home-invite a { padding-inline: .375rem; }
+  .home-inner h3 { font-size: 1.65rem; }
+}
+
+@container (width >= 50rem) {
+  .footer-inner {
+    padding-block: 3.75rem 1.75rem;
+    gap: 2.5rem;
+    .footer-mark { font-size: min(7.3vw, 6.5625rem); transform: scaleX(1.6); }
+    nav { width: auto; gap: min(8.33vw, 7.5rem); margin-right: 5vw; }
+    nav div { flex: auto; }
+    .footer-end, .footer-end a { font-size: 1rem; }
+  }
+}
