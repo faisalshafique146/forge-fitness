@@ -1,6 +1,6 @@
 # FORGE Fitness · Portfolio materials
 
-[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
+[Live demo](https://forge-fitness-pk.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
 
 ## Short description
 
@@ -34,7 +34,7 @@ I also built a guided trial journey and a member demo where booking and cancelli
 
 I directed the design, used OpenAI Codex for implementation and testing assistance, and worked with Impeccable for design feedback. Everything runs on fictional data.
 
-Try the demo at https://forge-fitness-iota-eight.vercel.app/
+Try the demo at https://forge-fitness-pk.vercel.app/
 
 What interaction do you always check before calling a frontend finished?
 

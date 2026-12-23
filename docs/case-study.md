@@ -1,6 +1,6 @@
 # FORGE Fitness · From first visit to repeat booking
 
-[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
+[Live demo](https://forge-fitness-pk.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
 
 ![Desktop, tablet and mobile versions of the same homepage](images/responsive.webp)
 

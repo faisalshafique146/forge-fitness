@@ -1,6 +1,6 @@
 # FORGE Fitness
 
-[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Try the timetable](https://forge-fitness-iota-eight.vercel.app/timetable) | [Enter the member demo](https://forge-fitness-iota-eight.vercel.app/member)
+[Live demo](https://forge-fitness-pk.vercel.app/) | [Try the timetable](https://forge-fitness-pk.vercel.app/timetable) | [Enter the member demo](https://forge-fitness-pk.vercel.app/member)
 
 A React prototype for three fictional London strength clubs. Visitors can compare branches and plan a coached first visit. Members can find a class, reserve a place and cancel it.
 
