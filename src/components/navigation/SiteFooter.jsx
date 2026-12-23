@@ -6,6 +6,13 @@ const groups = {
   Training: ['/timetable', '/member'],
 }
 
+function smoothBackToTop() {
+  // Enable smooth scrolling only for the anchor's native jump, not route changes.
+  const root = document.documentElement
+  root.classList.add('motion-safe:scroll-smooth')
+  requestAnimationFrame(() => root.classList.remove('motion-safe:scroll-smooth'))
+}
+
 export default function SiteFooter() {
   return (
     <footer className="border-t border-rule">
@@ -32,7 +39,7 @@ export default function SiteFooter() {
         </nav>
         <div className="footer-end">
           <p className="text-text-muted">Prototype. No real bookings.</p>
-          <a className="nav-link" href="#top">Back to top</a>
+          <a className="nav-link" href="#top" onClick={smoothBackToTop}>Back to top</a>
         </div>
       </div>
     </footer>
