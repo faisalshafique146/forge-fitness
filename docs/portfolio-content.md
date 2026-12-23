@@ -1,5 +1,7 @@
 # FORGE Fitness · Portfolio materials
 
+[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
+
 ## Short description
 
 A responsive React prototype for three fictional London strength clubs. Visitors can plan a coached trial, and members can reserve or cancel classes with availability shared across the site.
@@ -31,6 +33,8 @@ That was one of the most useful lessons from building FORGE Fitness, my React po
 I also built a guided trial journey and a member demo where booking and cancelling update the same timetable. The part I most enjoyed was testing the awkward moments, like changing clubs after choosing a time or recovering when both appointments are full.
 
 I directed the design, used OpenAI Codex for implementation and testing assistance, and worked with Impeccable for design feedback. Everything runs on fictional data.
+
+Try the demo at https://forge-fitness-iota-eight.vercel.app/
 
 What interaction do you always check before calling a frontend finished?
 

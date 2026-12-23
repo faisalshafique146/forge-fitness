@@ -1,5 +1,7 @@
 # FORGE Fitness · From first visit to repeat booking
 
+[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Source on GitHub](https://github.com/faisalshafique146/forge-fitness)
+
 ![Desktop, tablet and mobile versions of the same homepage](images/responsive.webp)
 
 **Role** — Design direction, frontend development and verification with AI assistance. I chose the design direction and reviewed the result. Codex assisted with implementation, testing and documentation. Impeccable informed visual exploration and structured critique.
@@ -61,6 +63,20 @@ The table records a local production build in fresh Chromium contexts. A frame-b
 | 1440px | 188px → 0px | 0.0385 → 0.0040 | 0.0385 → 0.0029 |
 
 Cumulative Layout Shift (CLS) measures unexpected movement across the page. The button stayed still in these samples while smaller movements remained elsewhere. Delayed-font tests also recorded slower Largest Contentful Paint in the revised runs. The strongest evidence supports better target stability. These local measurements cannot predict real-user performance.
+
+## Hosted results
+
+I repeated the homepage checks against the public HTTPS deployment using fresh headless Chrome contexts, without artificial throttling. The hero image was the largest visible content element in each sample.
+
+| Viewport | Largest Contentful Paint | Cumulative Layout Shift |
+| --- | --- | --- |
+| 320 x 568 | 892 ms | 0.00051 |
+| 390 x 844 | 888 ms | 0.00026 |
+| 1440 x 900 | 1,088 ms | 0.00286 |
+
+These are individual lab observations from one test environment. They do not estimate real-user Core Web Vitals or represent a Lighthouse score. Chrome fetched the 648w AVIF on both phones and the 1536w version on desktop. The two visual layers shared a single image transfer.
+
+I also exercised the hosted trial, booking, cancellation and reset paths, refreshed nested routes and checked keyboard focus, reduced motion, forced colours and validation alerts. Reloading a member route returns the visitor to the demo entry screen because the session lives in memory.
 
 ## Verification and outcome
 

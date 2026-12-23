@@ -1,5 +1,7 @@
 # FORGE Fitness
 
+[Live demo](https://forge-fitness-iota-eight.vercel.app/) | [Try the timetable](https://forge-fitness-iota-eight.vercel.app/timetable) | [Enter the member demo](https://forge-fitness-iota-eight.vercel.app/member)
+
 A React prototype for three fictional London strength clubs. Visitors can compare branches and plan a coached first visit. Members can find a class, reserve a place and cancel it.
 
 ![FORGE homepage with two people training and a free trial invitation](docs/images/desktop.webp)
@@ -58,7 +60,7 @@ Open the local address printed by Vite. No API keys or environment file are requ
 
 The logic tests exercise all 560 supported timetable filter combinations. Separate local Chrome checks covered booking and recovery, keyboard navigation, 200% zoom and root text enlargement. The [case study](docs/case-study.md) records the scope and limitations. Physical devices, screen readers, WebKit and Firefox still need independent checks. Browser walkthroughs are documented results, separate from the committed Node suite.
 
-Host `dist/` at the origin root. The Vercel configuration serves the React entry point for extensionless paths such as `/classes/s1`. A direct visit to a member-only URL after a reload returns to demo entry.
+The site runs on Vercel. To reproduce the deployment, host `dist/` at the origin root. The Vercel configuration serves the React entry point for extensionless paths such as `/classes/s1`. A direct visit to a member-only URL after a reload returns to demo entry.
 
 ## Credits
 
